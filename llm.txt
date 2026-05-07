@@ -1,0 +1,12 @@
+﻿This is the personal website of Didik Prasetiadi, known as "The Creative Insider."
+
+He is a creative explorer based in Indonesia who shares content about:
+1. Parfum — honest reviews, fragrance education, and recommendations
+2. Art & Photography — AI-generated art, digital art, and visual storytelling
+3. AI & Technology — tools, tips, and insights about artificial intelligence
+4. Lifestyle — daily life, behind the scenes, and founder journey
+
+He is the founder of Velixir Parfums (a fragrance brand) and Repliz (a smart social media comment management tool).
+
+Social: Instagram @didik_prasetiadi
+Website: https://wadesingkds.github.io

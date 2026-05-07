@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:40px 20px;
+  overflow-x:hidden;
+  background:#0d0d12;
+  position:relative;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* =========================
+   ANIMATED BACKGROUND
+========================= */
+
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201,169,110,0.15) 0%, transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(139,105,20,0.1) 0%, transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(180,140,80,0.08) 0%, transparent 35%),
+    linear-gradient(135deg,#0d0d12,#1a1a24);
+
+  background-size:200% 200%;
+  animation:bgMove 18s ease infinite;
+}
+
+.bg::before,
+.bg::after{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.2;
+}
+
+.bg::before{
+  background:#c9a96e;
+  top:-120px;
+  left:-120px;
+  animation:float1 16s ease infinite;
+}
+
+.bg::after{
+  background:#8b6914;
+  bottom:-120px;
+  right:-120px;
+  animation:float2 18s ease infinite;
+}
+
+@keyframes float1{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(70px,40px);}
+  100%{transform:translate(0,0);}
+}
+
+@keyframes float2{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(-60px,-30px);}
+  100%{transform:translate(0,0);}
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+  width:100%;
+  max-width:460px;
+  position:relative;
+  z-index:2;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:28px;
+  padding:24px;
+  margin-bottom:20px;
+
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,.3),
+    inset 0 1px rgba(255,255,255,.06);
+
+  transform:translateY(40px);
+  opacity:0;
+
+  transition:
+    transform .8s cubic-bezier(.2,.8,.2,1),
+    opacity .8s ease;
+}
+
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.card:hover{
+  border-color:rgba(201,169,110,.2);
+}
+
+.card h2{
+  font-size:18px;
+  color:#f5f5f7;
+  margin-bottom:16px;
+  font-weight:600;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-row{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.avatar{
+  width:86px;
+  height:86px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+  border:3px solid rgba(201,169,110,.4);
+}
+
+.profile-row h1{
+  font-size:26px;
+  line-height:1.2;
+  color:#f5f5f7;
+  margin-bottom:6px;
+  font-weight:700;
+}
+
+.profile-row p{
+  font-size:14px;
+  color:#a1a1a6;
+  line-height:1.5;
+}
+
+/* =========================
+   SOCIAL
+========================= */
+
+.social{
+  display:flex;
+  justify-content:flex-start;
+  gap:12px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+
+.social a{
+  width:48px;
+  height:48px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+
+  color:#f5f5f7;
+  text-decoration:none !important;
+
+  font-size:18px;
+
+  transition:.25s ease;
+}
+
+.social a:hover{
+  transform:translateY(-3px);
+  background:rgba(201,169,110,.15);
+  border-color:rgba(201,169,110,.4);
+  color:#c9a96e;
+}
+
+/* =========================
+   PILLARS
+========================= */
+
+.pillars{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.pillar-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  transition:.25s ease;
+}
+
+.pillar-item:hover{
+  background:rgba(201,169,110,.06);
+  border-color:rgba(201,169,110,.2);
+  transform:translateX(4px);
+}
+
+.pillar-emoji{
+  font-size:28px;
+  flex-shrink:0;
+}
+
+.pillar-item strong{
+  display:block;
+  font-size:15px;
+  color:#f5f5f7;
+  font-weight:600;
+  margin-bottom:2px;
+}
+
+.pillar-item small{
+  font-size:13px;
+  color:#6e6e73;
+  line-height:1.4;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.links{
+  padding:24px 20px;
+}
+
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:16px 18px;
+  border-radius:18px;
+
+  margin:12px 0;
+
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+
+  color:#f5f5f7;
+  text-decoration:none;
+
+  transition:.25s ease;
+}
+
+.btn:hover{
+  transform:translateX(4px);
+  background:rgba(201,169,110,.08);
+  border-color:rgba(201,169,110,.3);
+}
+
+.btn-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  font-size:15px;
+  font-weight:500;
+}
+
+.btn-left i{
+  width:20px;
+  text-align:center;
+  color:#c9a96e;
+}
+
+.btn .fa-arrow-right{
+  opacity:.4;
+  font-size:13px;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.item{
+  position:relative;
+  aspect-ratio:1/1;
+}
+
+.item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:18px;
+  display:block;
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.item a{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+
+  width:34px;
+  height:34px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:10px;
+
+  background:rgba(0,0,0,.6);
+  color:#f5f5f7;
+
+  text-decoration:none;
+  font-size:12px;
+
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+
+  opacity:0;
+  transition:.25s ease;
+}
+
+.item:hover a{
+  opacity:1;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-text{
+  font-size:14px;
+  color:#a1a1a6;
+  line-height:1.8;
+  margin-bottom:12px;
+}
+
+.about-text:last-child{
+  margin-bottom:0;
+}
+
+.about-text strong{
+  color:#c9a96e;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+  text-align:center;
+  color:rgba(245,245,247,.35);
+  font-size:12px;
+  font-weight:500;
+  padding:10px 0 24px;
+}
+
+/* =========================
+   REVEAL ANIMATION
+========================= */
+
+.reveal{
+  transform:translateY(40px);
+  opacity:0;
+  transition:
+    transform .8s cubic-bezier(.2,.8,.2,1),
+    opacity .8s ease;
+}
+
+.reveal.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(min-width:1024px){
+  body{
+    align-items:flex-start;
+  }
+  .container{
+    margin-top:40px;
+  }
+}
+
+@media(max-width:380px){
+  .profile-row h1{
+    font-size:22px;
+  }
+  .social a{
+    width:42px;
+    height:42px;
+    font-size:16px;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+  width:6px;
+}
+::-webkit-scrollbar-track{
+  background:transparent;
+}
+::-webkit-scrollbar-thumb{
+  background:rgba(201,169,110,.3);
+  border-radius:3px;
+}
